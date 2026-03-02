@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Wallet Bank</title>
+<style>
+body{
+  font-family:Segoe UI;
+  background:linear-gradient(120deg,#eef2ff,#fdfbff);
+  padding:40px;
+}
+.box{
+  max-width:500px;
+  margin:auto;
+  background:white;
+  padding:30px;
+  border-radius:16px;
+}
+input,button{
+  width:100%;
+  padding:12px;
+  margin-top:12px;
+}
+button{
+  background:#ff758c;
+  color:white;
+  border:none;
+  border-radius:8px;
+}
+.status{
+  margin-top:15px;
+  font-weight:600;
+  text-align:center;
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Wallet Bank</h2>
+<p>Deposit or withdraw grant funds.</p>
+
+<input type="number" id="amount" placeholder="Enter amount">
+
+<button onclick="deposit()">Deposit</button>
+<button onclick="withdraw()">Withdraw</button>
+
+<div class="status" id="status"></div>
+
+<a href="index.html">⬅ Back</a>
+</div>
+
+<script>
+function deposit(){
+  const amount=document.getElementById("amount").value;
+  const status=document.getElementById("status");
+
+  if(!amount){
+    status.innerText="Enter amount";
+    status.style.color="red";
+    return;
+  }
+
+  fetch("http://localhost:5000/api/deposit",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ amount })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    status.innerText=data.message;
+    status.style.color="green";
+  })
+  .catch(()=>{
+    status.innerText="Backend not running";
+    status.style.color="red";
+  });
+}
+
+function withdraw(){
+  const amount=document.getElementById("amount").value;
+  const status=document.getElementById("status");
+
+  fetch("http://localhost:5000/api/withdraw",{
+    method:"POST",
+    headers:{ "Content-Type":"application/json" },
+    body:JSON.stringify({ amount })
+  })
+  .then(res=>res.json())
+  .then(data=>{
+    status.innerText=data.message;
+    status.style.color="green";
+  });
+}
+</script>
+
+</body>
+</html>

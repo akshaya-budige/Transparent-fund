@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Contracts</title>
+<style>
+body{font-family:Segoe UI;background:#eef2ff;padding:40px;}
+.box{max-width:500px;margin:auto;background:white;padding:30px;border-radius:16px;}
+button{width:100%;padding:12px;margin-top:12px;background:#667eea;color:white;border:none;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Smart Contract Tools</h2>
+
+<button onclick="deploy()">Deploy Contract</button>
+<button onclick="view()">View Contract</button>
+
+<p id="status"></p>
+<a href="index.html">⬅ Back</a>
+</div>
+
+<script>
+function deploy(){
+  document.getElementById("status").innerText="Contract deployed (demo)";
+}
+function view(){
+  document.getElementById("status").innerText="Contract details loaded";
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Digital Asset Dashboard</title>
+
+<style>
+  body {
+    font-family: "Segoe UI", Tahoma, sans-serif;
+    background: linear-gradient(120deg, #eef2ff, #fdfbff);
+    margin: 0;
+    padding: 40px 20px;
+  }
+
+  .container {
+    max-width: 1150px;
+    margin: auto;
+    text-align: center;
+  }
+
+  h1 {
+    margin-bottom: 8px;
+    font-size: 2.4rem;
+  }
+
+  .subtitle {
+    color: #555;
+    margin-bottom: 35px;
+    font-size: 1rem;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 24px;
+  }
+
+  .card {
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    text-align: left;
+    position: relative;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    transition: transform .3s ease, box-shadow .3s ease;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+  }
+
+  .card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 18px 40px rgba(0,0,0,0.25);
+  }
+
+  .icon {
+    font-size: 36px;
+    margin-bottom: 12px;
+    opacity: 0.9;
+  }
+
+  .card h3 {
+    margin: 0 0 8px;
+    font-size: 1.3rem;
+  }
+
+  .card p {
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .btn {
+    margin-top: 18px;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    background: rgba(255,255,255,0.95);
+    color: #333;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+
+  .btn:hover {
+    background: white;
+    transform: scale(1.05);
+  }
+
+  .blue   { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+  .pink   { background: linear-gradient(135deg, #f093fb, #f5576c); }
+  .green  { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+  .purple { background: linear-gradient(135deg, #667eea, #764ba2); }
+  .orange { background: linear-gradient(135deg, #f6d365, #fda085); }
+  .red    { background: linear-gradient(135deg, #ff758c, #ff7eb3); }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>Digital Asset Dashboard</h1>
+  <p class="subtitle">Manage payments, tokens, NFTs, and smart contracts in one place.</p>
+
+  <div class="grid">
+
+    <div class="card blue" onclick="goToPage('send-payment.html')">
+      <div class="icon">💸</div>
+      <h3>Send Payment</h3>
+      <p>Transfer funds instantly to any wallet address.</p>
+      <button class="btn">Open</button>
+    </div>
+
+    <div class="card pink" onclick="goToPage('create-nft.html')">
+      <div class="icon">🎨</div>
+      <h3>Create NFT Collection</h3>
+      <p>Upload artwork and mint multiple NFTs at once.</p>
+      <button class="btn">Open</button>
+    </div>
+
+    <div class="card green" onclick="goToPage('launch-token.html')">
+      <div class="icon">🪙</div>
+      <h3>Launch Token</h3>
+      <p>Create your own fungible token with custom supply.</p>
+      <button class="btn">Open</button>
+    </div>
+
+    <div class="card purple" onclick="goToPage('portfolio.html')">
+      <div class="icon">📊</div>
+      <h3>Portfolio Opt-In</h3>
+      <p>Enable assets to appear in your wallet dashboard.</p>
+      <button class="btn">Open</button>
+    </div>
+
+    <div class="card orange" onclick="goToPage('smart-contract.html')">
+      <div class="icon">📜</div>
+      <h3>Smart Contract Tools</h3>
+      <p>Deploy and interact with on-chain applications.</p>
+      <button class="btn">Open</button>
+    </div>
+
+    <div class="card red" onclick="goToPage('wallet-bank.html')">
+      <div class="icon">🏦</div>
+      <h3>Wallet Bank</h3>
+      <p>Deposit, withdraw, and view transaction history.</p>
+      <button class="btn">Open</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  function goToPage(page) {
+    window.location.href = page;
+  }
+</script>
+
+</body>
+</html>

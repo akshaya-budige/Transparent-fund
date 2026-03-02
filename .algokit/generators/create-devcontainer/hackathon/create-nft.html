@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Create NFT</title>
+<style>
+body{font-family:Segoe UI;background:#eef2ff;padding:40px;}
+.box{max-width:500px;margin:auto;background:white;padding:30px;border-radius:16px;}
+input,button{width:100%;padding:12px;margin-top:12px;}
+button{background:#f5576c;color:white;border:none;border-radius:8px;}
+.status{margin-top:10px;text-align:center;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Create NFT</h2>
+<p>Mint proof of project completion.</p>
+
+<input id="name" placeholder="NFT Name">
+<input id="link" placeholder="Project Link">
+<button onclick="createNFT()">Create NFT</button>
+
+<div class="status" id="status"></div>
+<a href="index.html">⬅ Back</a>
+</div>
+
+<script>
+function createNFT(){
+  const name=document.getElementById("name").value;
+  const status=document.getElementById("status");
+
+  if(!name){
+    status.innerText="NFT name required";
+    status.style.color="red";
+    return;
+  }
+
+  status.innerText="NFT creation request submitted (demo)";
+  status.style.color="green";
+}
+</script>
+
+</body>
+</html>

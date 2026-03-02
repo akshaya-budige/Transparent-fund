@@ -1,0 +1,12 @@
+{
+  "wallet": {
+    "institutionBalance": 100000,
+    "studentBalance": 20000
+  },
+  "project": {
+    "title": "Student Grant Project",
+    "allocated": 50000,
+    "released": 20000,
+    "status": "In Progress"
+  }
+}dir

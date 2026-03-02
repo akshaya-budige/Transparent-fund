@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Launch Token</title>
+<style>
+body{font-family:Segoe UI;background:#eef2ff;padding:40px;}
+.box{max-width:500px;margin:auto;background:white;padding:30px;border-radius:16px;}
+input,button{width:100%;padding:12px;margin-top:12px;}
+button{background:#38f9d7;border:none;border-radius:8px;}
+.status{text-align:center;margin-top:10px;}
+</style>
+</head>
+<body>
+
+<div class="box">
+<h2>Launch Token</h2>
+<p>Create a grant distribution token.</p>
+
+<input id="token" placeholder="Token Name">
+<input id="supply" placeholder="Total Supply">
+<button onclick="launchToken()">Launch</button>
+
+<div class="status" id="status"></div>
+<a href="index.html">⬅ Back</a>
+</div>
+
+<script>
+function launchToken(){
+  document.getElementById("status").innerText=
+  "Token launch initiated (demo mode)";
+}
+</script>
+
+</body>
+</html>
